@@ -261,12 +261,8 @@ jobs:
           stage: coverage
           mediawiki-version: master
           project-path: project
-          # MinervaNeue declares no requires, so dependencies come from its
-          # phan config: Vector and MobileFrontend. Vector is left in on
-          # purpose, so this job covers a resolved dependency the action has
-          # already cloned itself. MobileFrontend is excluded because none of
-          # the 9 phpunit tests reference it.
-          exclude-dependencies: MobileFrontend
+          # Dependencies come from MinervaNeue's phan config: Vector, which the
+          # action already clones itself, and MobileFrontend.
       - name: Assert a coverage report was produced
         env:
           COVER_DIR: ${{ steps.quibble.outputs.coverage }}
