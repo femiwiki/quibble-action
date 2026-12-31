@@ -285,7 +285,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        mediawiki-version: [REL1_45, master]
+        mediawiki-version: [REL1_47, master]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - uses: femiwiki/quibble-action@dc8d9ec9d6c86ba9805a77736c68f974d250aa8f # v1.0.0
@@ -380,11 +380,11 @@ When `php-version` is empty it is derived from `mediawiki-version`, with two
 policies:
 
 - **Most stages**, including `phan`, use each branch's **minimum** PHP, to test
-  the floor: `8.1` for REL1_43, `8.2` for REL1_45, `8.3` for REL1_46 and
-  master, `8.4` otherwise. For `phan` this only selects the Quibble image that
-  installs its dependencies (phan itself runs in `mediawiki-phan-testrun`); the
-  minimum already clears phan's floor (phan 6 needs PHP 8.1+, phan 5 less), so it
-  needs no higher version of its own.
+  the floor: `8.1` for REL1_43, `8.2` for REL1_45, `8.3` for REL1_46,
+  REL1_47 and master, `8.4` otherwise. For `phan` this only selects the Quibble
+  image that installs its dependencies (phan itself runs in
+  `mediawiki-phan-testrun`); the minimum already clears phan's floor (phan 6
+  needs PHP 8.1+, phan 5 less), so it needs no higher version of its own.
 - **`api-testing`** always uses `8.3`: it needs the wikidiff2 PHP extension, and
   the only published image bundling it is `quibble-bookworm-php83`.
 
@@ -414,7 +414,7 @@ older PHP, such as when testing an older MediaWiki branch:
 
 | Name | Default | Description |
 | --- | --- | --- |
-| `mediawiki-version` | `REL1_45` | MediaWiki branch to test against, for example `master` or `REL1_43`. |
+| `mediawiki-version` | `REL1_47` | MediaWiki branch to test against, for example `master` or `REL1_43`. |
 | `git-source` | `github` | Where MediaWiki and the dependencies are cloned from: `github` (the official read-only mirrors, immune to Gerrit's CI rate limiting) or `gerrit` (gerrit.wikimedia.org). |
 | `stage` | `all` | Stage to run, or a comma separated list of them. Any Quibble stage, or `phan` / `coverage`. See [Choosing a stage](#choosing-a-stage). |
 | `db` | `mysql` | Database backend MediaWiki is installed on: `mysql`, `sqlite` or `postgres`. See [Choosing a database backend](#choosing-a-database-backend). |
