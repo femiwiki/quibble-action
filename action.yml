@@ -42,7 +42,7 @@ inputs:
       project under test is checked out into a subdirectory.
     default: "."
   mediawiki-version:
-    default: REL1_45
+    default: REL1_47
   git-source:
     description: >-
       Where MediaWiki and the dependency extensions/skins are cloned from:
@@ -212,6 +212,7 @@ runs:
             REL1_43) php_version='8.1' ;;
             REL1_45) php_version='8.2' ;;
             REL1_46) php_version='8.3' ;;
+            REL1_47) php_version='8.3' ;;
             master) php_version='8.3' ;;
             *) php_version='8.4' ;;
           esac

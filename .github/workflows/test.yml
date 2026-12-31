@@ -37,14 +37,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - id: quibble
         uses: ./
         with:
           stage: phpunit-unit
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
           upload-logs: true
           dump-db: true
@@ -69,13 +69,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: phpunit-unit
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
           db: sqlite
 
@@ -92,13 +92,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: phpunit-unit
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
           packages-source: vendor
 
@@ -116,13 +116,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-skins-Example
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: phpunit-unit
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
 
   selenium:
@@ -137,13 +137,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: selenium
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
 
   phan:
@@ -156,13 +156,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: phan
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
 
   composer-test:
@@ -175,13 +175,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: composer-test
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
 
   # Both carry Gerrit submodules, which have to come from the mirrors.
@@ -195,13 +195,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wikimedia/mediawiki-extensions-BoilerPlate
-          ref: REL1_46
+          ref: REL1_47
           path: project
           persist-credentials: false
       - uses: ./
         with:
           stage: composer-test
-          mediawiki-version: REL1_46
+          mediawiki-version: REL1_47
           project-path: project
           dependencies: Wikibase VisualEditor
 
